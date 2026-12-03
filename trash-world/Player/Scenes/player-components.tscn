@@ -81,6 +81,9 @@ metadata/_custom_type_script = "uid://ctqu106f3i53y"
 
 [node name="JumpState" type="Node" parent="PlayerController/StateMachine" unique_id=1476419526]
 script = ExtResource("4_6jhsf")
+JUMP_TIME = 0.1
+JUMP_GRAVITY = 15.0
+MOVE_SPEED = 0.5
 metadata/_custom_type_script = "uid://dms7m6j8taue7"
 
 [node name="FallState" type="Node" parent="PlayerController/StateMachine" unique_id=668273618]

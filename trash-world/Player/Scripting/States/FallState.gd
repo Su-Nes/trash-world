@@ -6,7 +6,7 @@ class_name FallState
 @onready var player_controller: CharacterBody3D = $"../.."
 @onready var collision_shape_3d: CollisionShape3D = $"../../CollisionShape3D"
 
-@export_range(0, 1) var FALL_ANGLE_MOD : float = .3
+@export var GRAVITY_MOD : float = 1.5
 @export var HOVER_SPEED : float = 4.5
 @export var AIR_INERTIA : float = 2.5
 
@@ -22,7 +22,7 @@ var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 func update(delta: float):
 	# Add the gravity.
 	if !player_controller.is_on_floor():
-		player_controller.velocity.y -= gravity * delta
+		player_controller.velocity.y -= gravity * GRAVITY_MOD * delta
 	else:
 		state_machine.change_state("idlestate")
 		

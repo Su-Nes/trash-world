@@ -7,13 +7,12 @@ var isJumping
 var jumpCounter
 var direction
 
-@export var JUMP_VELOCITY = 3
-@export var JUMP_TIME = .12
-@export var JUMP_GRAVITY = 27
+@export var JUMP_VELOCITY := 3.0
+@export var JUMP_TIME := .12
+@export var JUMP_GRAVITY := 27.0
 
-@export var MOVE_SPEED = 4
-@export var AIR_INERTIA = 2.5
-@export var CAMERA_FOLLOW_STRENGTH = .05
+@export var MOVE_SPEED := 4.0
+@export var AIR_INERTIA := 2.5
 
 @onready var player_controller: CharacterBody3D = $"../.."
 
