@@ -1,0 +1,105 @@
+[gd_scene format=3 uid="uid://c8f4sgqww8kdi"]
+
+[ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_86nyk"]
+[ext_resource type="Script" uid="uid://ds1cvbnrrx14c" path="res://Common/Scripts/StateMachine/StateMachine.gd" id="1_l5rdm"]
+[ext_resource type="Script" uid="uid://dsquxq3hq1lxa" path="res://Player/Scenes/fps_camera.gd" id="2_3gsh1"]
+[ext_resource type="Script" uid="uid://dllyxk4i0x81h" path="res://Player/Scripting/States/IdleState.gd" id="2_uqytb"]
+[ext_resource type="Script" uid="uid://ctqu106f3i53y" path="res://Player/Scripting/States/WalkState.gd" id="3_acbg2"]
+[ext_resource type="Script" uid="uid://r1rimbk808jf" path="res://Common/Scripts/Entity/interpolate_position.gd" id="3_ijri1"]
+[ext_resource type="Script" uid="uid://dms7m6j8taue7" path="res://Player/Scripting/States/JumpState.gd" id="4_6jhsf"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_3gsh1"]
+[ext_resource type="Script" uid="uid://drqmps6tc1ese" path="res://Player/Scripting/States/FallState.gd" id="7_ijri1"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_lau3j"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_ijri1"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yb3el"]
+radius = 0.3
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_86nyk"]
+albedo_color = Color(0.7556166, 0.75796676, 0.27861938, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qkran"]
+material = SubResource("StandardMaterial3D_86nyk")
+radius = 0.3
+height = 1.8
+
+[sub_resource type="Resource" id="Resource_4tl0y"]
+script = ExtResource("7_lau3j")
+
+[sub_resource type="Resource" id="Resource_ugln8"]
+script = ExtResource("8_ijri1")
+
+[node name="PlayerComponents" type="Node3D" unique_id=1521935091]
+
+[node name="PlayerCamera3D" type="Camera3D" parent="." unique_id=1101604531]
+unique_name_in_owner = true
+physics_interpolation_mode = 2
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+top_level = true
+
+[node name="PhantomCameraHost" type="Node" parent="PlayerCamera3D" unique_id=1764833098]
+process_priority = 300
+process_physics_priority = 300
+script = ExtResource("1_86nyk")
+metadata/_custom_type_script = "uid://bd046eokvcnu2"
+
+[node name="PlayerController" type="CharacterBody3D" parent="." unique_id=744396781]
+collision_layer = 2
+script = ExtResource("2_3gsh1")
+
+[node name="CameraHolder" type="Node3D" parent="PlayerController" unique_id=20135939]
+script = ExtResource("3_ijri1")
+
+[node name="CameraTarget" type="Marker3D" parent="PlayerController/CameraHolder" unique_id=1305557103]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerController" unique_id=135454570]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerController" unique_id=671082369]
+shape = SubResource("CapsuleShape3D_yb3el")
+
+[node name="Mesh" type="MeshInstance3D" parent="PlayerController" unique_id=1662006076]
+layers = 2
+mesh = SubResource("CapsuleMesh_qkran")
+
+[node name="StateMachine" type="Node" parent="PlayerController" unique_id=326557946 node_paths=PackedStringArray("initial_state", "ANIMATOR")]
+script = ExtResource("1_l5rdm")
+IS_PLAYER = true
+initial_state = NodePath("IdleState")
+ANIMATOR = NodePath("../AnimationPlayer")
+metadata/_custom_type_script = "uid://ds1cvbnrrx14c"
+
+[node name="IdleState" type="Node" parent="PlayerController/StateMachine" unique_id=1677406076]
+script = ExtResource("2_uqytb")
+metadata/_custom_type_script = "uid://dllyxk4i0x81h"
+
+[node name="WalkState" type="Node" parent="PlayerController/StateMachine" unique_id=645546402]
+script = ExtResource("3_acbg2")
+MOVE_SPEED = 8.0
+GROUND_INERTIA = 8.0
+metadata/_custom_type_script = "uid://ctqu106f3i53y"
+
+[node name="JumpState" type="Node" parent="PlayerController/StateMachine" unique_id=1476419526]
+script = ExtResource("4_6jhsf")
+metadata/_custom_type_script = "uid://dms7m6j8taue7"
+
+[node name="FallState" type="Node" parent="PlayerController/StateMachine" unique_id=668273618]
+script = ExtResource("7_ijri1")
+metadata/_custom_type_script = "uid://drqmps6tc1ese"
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1206385799 node_paths=PackedStringArray("follow_target", "look_at_target")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+script = ExtResource("6_3gsh1")
+priority = 10
+follow_mode = 2
+follow_target = NodePath("../PlayerController/CameraHolder/CameraTarget")
+look_at_mode = 1
+look_at_target = NodePath("../PlayerController/CameraHolder/CameraTarget")
+tween_resource = SubResource("Resource_4tl0y")
+tween_on_load = false
+camera_3d_resource = SubResource("Resource_ugln8")
+follow_offset = Vector3(0, 0.5, 0)
+align_transform_with_view = Callable()
+align_position_with_view = Callable()
+align_rotation_with_view = Callable()
+metadata/_custom_type_script = "uid://csjccrhj5wnx7"

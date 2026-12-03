@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://c7vitgfjnht88"]
+
+[ext_resource type="Script" uid="uid://dfwr3ltti8ebb" path="res://Common/Scripts/UI/LoadingScreen.gd" id="1_iu781"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qkran"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="Animation" id="Animation_37cuq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_bhce7"]
+resource_name = "Transition"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Panel:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("TextureRect:modulate")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ayvwr"]
+_data = {
+&"RESET": SubResource("Animation_37cuq"),
+&"Transition": SubResource("Animation_bhce7")
+}
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6md3q"]
+region = Rect2(1, 1, 46, 46)
+
+[node name="LoadingScreen" type="CanvasLayer" unique_id=575377960 node_paths=PackedStringArray("ANIMATOR", "ANIM_TEXTURE")]
+layer = 10
+script = ExtResource("1_iu781")
+ANIMATOR = NodePath("Panel/AnimationPlayer")
+ANIM_TEXTURE = NodePath("TextureRect")
+SPRITE_REGION_ANIM = Array[Rect2]([Rect2(1, 1, 46, 46), Rect2(49, 1, 46, 46), Rect2(97, 1, 46, 46), Rect2(145, 1, 46, 46), Rect2(193, 1, 46, 46), Rect2(241, 1, 46, 46), Rect2(289, 1, 46, 46), Rect2(337, 1, 46, 46)])
+
+[node name="Panel" type="Panel" parent="." unique_id=270910052]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_qkran")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Panel" unique_id=918929523]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_ayvwr")
+autoplay = &"Transition"
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1282971180]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -66.0
+offset_top = -66.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+texture = SubResource("AtlasTexture_6md3q")
+flip_h = true
