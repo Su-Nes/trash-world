@@ -2,7 +2,18 @@
 
 [ext_resource type="PackedScene" uid="uid://c8f4sgqww8kdi" path="res://Player/Scenes/player-components.tscn" id="1_pgc86"]
 
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_56pq6"]
+sky_top_color = Color(0.54188395, 0.4250206, 0.28551155, 1)
+sky_horizon_color = Color(0.47112972, 0.48810458, 0.30207524, 1)
+sun_angle_max = 63.19
+energy_multiplier = 1.5
+
+[sub_resource type="Sky" id="Sky_ts7x6"]
+sky_material = SubResource("ProceduralSkyMaterial_56pq6")
+
 [sub_resource type="Environment" id="Environment_qkran"]
+background_mode = 2
+sky = SubResource("Sky_ts7x6")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_qkran"]
 size = Vector2(1000, 1000)

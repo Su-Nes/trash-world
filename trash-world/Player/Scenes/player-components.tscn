@@ -2,15 +2,24 @@
 
 [ext_resource type="Script" uid="uid://bd046eokvcnu2" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="1_86nyk"]
 [ext_resource type="Script" uid="uid://ds1cvbnrrx14c" path="res://Common/Scripts/StateMachine/StateMachine.gd" id="1_l5rdm"]
-[ext_resource type="Script" uid="uid://dsquxq3hq1lxa" path="res://Player/Scenes/fps_camera.gd" id="2_3gsh1"]
+[ext_resource type="Script" uid="uid://dsquxq3hq1lxa" path="res://Player/Scripting/fps_camera.gd" id="2_3gsh1"]
 [ext_resource type="Script" uid="uid://dllyxk4i0x81h" path="res://Player/Scripting/States/IdleState.gd" id="2_uqytb"]
 [ext_resource type="Script" uid="uid://ctqu106f3i53y" path="res://Player/Scripting/States/WalkState.gd" id="3_acbg2"]
 [ext_resource type="Script" uid="uid://r1rimbk808jf" path="res://Common/Scripts/Entity/interpolate_position.gd" id="3_ijri1"]
+[ext_resource type="Script" uid="uid://dje1mewffhqb0" path="res://Player/Scripting/camera_bob.gd" id="4_4tl0y"]
 [ext_resource type="Script" uid="uid://dms7m6j8taue7" path="res://Player/Scripting/States/JumpState.gd" id="4_6jhsf"]
 [ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="6_3gsh1"]
 [ext_resource type="Script" uid="uid://drqmps6tc1ese" path="res://Player/Scripting/States/FallState.gd" id="7_ijri1"]
 [ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="7_lau3j"]
 [ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="8_ijri1"]
+
+[sub_resource type="Curve" id="Curve_4tl0y"]
+_data = [Vector2(0, 0), 0.0, 1.8397319, 0, 0, Vector2(1, 1), 0.06350163, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Curve" id="Curve_ugln8"]
+_data = [Vector2(0, 0), 0.0, 7.2391825, 0, 0, Vector2(0.33123028, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yb3el"]
 radius = 0.3
@@ -29,6 +38,8 @@ script = ExtResource("7_lau3j")
 
 [sub_resource type="Resource" id="Resource_ugln8"]
 script = ExtResource("8_ijri1")
+cull_mask = 1048573
+fov = 80.0
 
 [node name="PlayerComponents" type="Node3D" unique_id=1521935091]
 
@@ -37,6 +48,8 @@ unique_name_in_owner = true
 physics_interpolation_mode = 2
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 top_level = true
+cull_mask = 1048573
+fov = 80.0
 
 [node name="PhantomCameraHost" type="Node" parent="PlayerCamera3D" unique_id=1764833098]
 process_priority = 300
@@ -52,6 +65,15 @@ script = ExtResource("2_3gsh1")
 script = ExtResource("3_ijri1")
 
 [node name="CameraTarget" type="Marker3D" parent="PlayerController/CameraHolder" unique_id=1305557103]
+script = ExtResource("4_4tl0y")
+AMPLITUDE_H = 0.01
+AMPLITUDE_V = 0.01
+SPEED_MULT = 2.0
+JUMP_CURVE = SubResource("Curve_4tl0y")
+JUMP_TIME_MULT = 2.0
+LAND_DISTANCE = -0.15
+LAND_CURVE = SubResource("Curve_ugln8")
+LAND_TIME_MULT = 5.0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="PlayerController" unique_id=135454570]
 
@@ -73,21 +95,24 @@ metadata/_custom_type_script = "uid://ds1cvbnrrx14c"
 script = ExtResource("2_uqytb")
 metadata/_custom_type_script = "uid://dllyxk4i0x81h"
 
-[node name="WalkState" type="Node" parent="PlayerController/StateMachine" unique_id=645546402]
+[node name="WalkState" type="Node" parent="PlayerController/StateMachine" unique_id=645546402 node_paths=PackedStringArray("CAMERA_BOB")]
 script = ExtResource("3_acbg2")
-MOVE_SPEED = 8.0
+CAMERA_BOB = NodePath("../../CameraHolder/CameraTarget")
+MOVE_SPEED = 4.0
 GROUND_INERTIA = 8.0
 metadata/_custom_type_script = "uid://ctqu106f3i53y"
 
-[node name="JumpState" type="Node" parent="PlayerController/StateMachine" unique_id=1476419526]
+[node name="JumpState" type="Node" parent="PlayerController/StateMachine" unique_id=1476419526 node_paths=PackedStringArray("CAMERA_BOB")]
 script = ExtResource("4_6jhsf")
+CAMERA_BOB = NodePath("../../CameraHolder/CameraTarget")
 JUMP_TIME = 0.1
 JUMP_GRAVITY = 15.0
 MOVE_SPEED = 0.5
 metadata/_custom_type_script = "uid://dms7m6j8taue7"
 
-[node name="FallState" type="Node" parent="PlayerController/StateMachine" unique_id=668273618]
+[node name="FallState" type="Node" parent="PlayerController/StateMachine" unique_id=668273618 node_paths=PackedStringArray("CAMERA_BOB")]
 script = ExtResource("7_ijri1")
+CAMERA_BOB = NodePath("../../CameraHolder/CameraTarget")
 metadata/_custom_type_script = "uid://drqmps6tc1ese"
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1206385799 node_paths=PackedStringArray("follow_target", "look_at_target")]

@@ -3,6 +3,7 @@ extends State
 class_name WalkState
 
 
+@export var CAMERA_BOB: CameraBob
 @export var MOVE_SPEED: float
 @export var GROUND_INERTIA = 14.0
 @export var MOMENTUM_DECAY = 1.0
@@ -14,8 +15,6 @@ class_name WalkState
 var direction
 var velocity
 
-#func enter() -> void:
-	#state_machine.ANIMATOR.play("Walk")
 	
 func update(delta: float):
 	# Switch to fall state if player controller is not on ground.
@@ -33,7 +32,6 @@ func update(delta: float):
 	
 	handle_velocity(delta)
 
-	
 	# Switch to idle when no movement direction is held.
 	if direction.length() <= 0.0:
 		state_machine.change_state("idlestate")
@@ -41,5 +39,7 @@ func update(delta: float):
 func handle_velocity(delta):
 	player_controller.velocity.x = lerp(player_controller.velocity.x, direction.x * MOVE_SPEED, delta * GROUND_INERTIA)
 	player_controller.velocity.z = lerp(player_controller.velocity.z, direction.z * MOVE_SPEED, delta * GROUND_INERTIA)
+	
+	CAMERA_BOB.bob(player_controller.velocity.length())
 	
 	player_controller.move_and_slide()

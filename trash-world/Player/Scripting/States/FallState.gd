@@ -6,12 +6,12 @@ class_name FallState
 @onready var player_controller: CharacterBody3D = $"../.."
 @onready var collision_shape_3d: CollisionShape3D = $"../../CollisionShape3D"
 
+@export var CAMERA_BOB: CameraBob
 @export var GRAVITY_MOD : float = 1.5
-@export var HOVER_SPEED : float = 4.5
+@export var AIR_SPEED : float = 4.5
 @export var AIR_INERTIA : float = 2.5
 
 var direction
-var flight_timer
 
 #func enter():
 	#state_machine.ANIMATOR.play("Glide")
@@ -34,7 +34,10 @@ func update(delta: float):
 		
 	
 func handle_velocity(delta):
-	player_controller.velocity.x = lerp(player_controller.velocity.x, direction.x * HOVER_SPEED, delta * AIR_INERTIA)
-	player_controller.velocity.z = lerp(player_controller.velocity.z, direction.z * HOVER_SPEED, delta * AIR_INERTIA)
+	player_controller.velocity.x = lerp(player_controller.velocity.x, direction.x * AIR_SPEED, delta * AIR_INERTIA)
+	player_controller.velocity.z = lerp(player_controller.velocity.z, direction.z * AIR_SPEED, delta * AIR_INERTIA)
 	
 	player_controller.move_and_slide()
+	
+func exit():
+	CAMERA_BOB.land()

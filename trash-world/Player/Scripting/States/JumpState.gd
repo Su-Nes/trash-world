@@ -7,6 +7,7 @@ var isJumping
 var jumpCounter
 var direction
 
+@export var CAMERA_BOB: CameraBob
 @export var JUMP_VELOCITY := 3.0
 @export var JUMP_TIME := .12
 @export var JUMP_GRAVITY := 27.0
@@ -43,9 +44,10 @@ func physics_update(delta: float):
 	handle_velocity(delta)
 	
 
-
 func handle_velocity(delta):
 	player_controller.velocity.x = lerp(player_controller.velocity.x, direction.x * MOVE_SPEED, delta * AIR_INERTIA)
 	player_controller.velocity.z = lerp(player_controller.velocity.z, direction.z * MOVE_SPEED, delta * AIR_INERTIA)
+	
+	CAMERA_BOB.jump()
 	
 	player_controller.move_and_slide()
