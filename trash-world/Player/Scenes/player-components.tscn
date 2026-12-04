@@ -105,15 +105,27 @@ metadata/_custom_type_script = "uid://ctqu106f3i53y"
 [node name="JumpState" type="Node" parent="PlayerController/StateMachine" unique_id=1476419526 node_paths=PackedStringArray("CAMERA_BOB")]
 script = ExtResource("4_6jhsf")
 CAMERA_BOB = NodePath("../../CameraHolder/CameraTarget")
-JUMP_TIME = 0.1
-JUMP_GRAVITY = 15.0
+JUMP_VELOCITY = 2.5
+JUMP_TIME = 0.125
+JUMP_GRAVITY = 18.0
 MOVE_SPEED = 0.5
 metadata/_custom_type_script = "uid://dms7m6j8taue7"
 
 [node name="FallState" type="Node" parent="PlayerController/StateMachine" unique_id=668273618 node_paths=PackedStringArray("CAMERA_BOB")]
 script = ExtResource("7_ijri1")
 CAMERA_BOB = NodePath("../../CameraHolder/CameraTarget")
+COYOTE_TIME = 0.15
 metadata/_custom_type_script = "uid://drqmps6tc1ese"
+
+[node name="ClimbingRays" type="Node3D" parent="PlayerController" unique_id=750061270]
+
+[node name="TopRay" type="RayCast3D" parent="PlayerController/ClimbingRays" unique_id=21167588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -0.67)
+target_position = Vector3(0, -0.75, 0)
+
+[node name="ForwardRay" type="RayCast3D" parent="PlayerController/ClimbingRays" unique_id=1347832118]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.4)
+target_position = Vector3(0, 0, -0.5)
 
 [node name="PhantomCamera3D" type="Node3D" parent="." unique_id=1206385799 node_paths=PackedStringArray("follow_target", "look_at_target")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)

@@ -10,16 +10,23 @@ class_name FallState
 @export var GRAVITY_MOD : float = 1.5
 @export var AIR_SPEED : float = 4.5
 @export var AIR_INERTIA : float = 2.5
+@export var COYOTE_TIME: float = .2
+var coyote_timer: float
 
 var direction
 
-#func enter():
-	#state_machine.ANIMATOR.play("Glide")
+func enter():
+	coyote_timer = COYOTE_TIME
 	
 # Get the gravity from the project settings to be synced with RigidBody nodes.
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 func update(delta: float):
+	# Coyote time
+	coyote_timer -= delta
+	if Input.is_action_just_pressed("jump") and coyote_timer > 0:
+		state_machine.change_state("jumpState")
+	
 	# Add the gravity.
 	if !player_controller.is_on_floor():
 		player_controller.velocity.y -= gravity * GRAVITY_MOD * delta
